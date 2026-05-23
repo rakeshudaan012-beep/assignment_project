@@ -1,6 +1,7 @@
 import 'package:assigment_project/model/user_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class FirebaseRepository {
   static final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
@@ -32,6 +33,27 @@ class FirebaseRepository {
     } on FirebaseAuthException catch (e){
       throw Exception(e.message ?? 'Authentication error');
     } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<void> loginUser(String email ,String pass)async{
+
+    try{
+      var userLogin=await _firebaseAuth.signInWithEmailAndPassword(
+          email: email,
+          password: pass
+      );
+
+      if(userLogin.user !=null){
+        var pref=await SharedPreferences.getInstance();
+        await pref.setString(prefKey,userLogin.user!.uid);
+      }
+
+    }on FirebaseException catch(e){
+      throw Exception(e.message ?? 'Something went wrong?');
+    }
+    catch(e){
       rethrow;
     }
   }

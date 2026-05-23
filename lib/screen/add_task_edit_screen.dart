@@ -5,6 +5,13 @@ class AddTaskEditScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Api Trigger'),
+        backgroundColor: Colors.amber,
+        foregroundColor: Colors.white,
+        centerTitle: true,
+      ),
+    );
   }
 }
